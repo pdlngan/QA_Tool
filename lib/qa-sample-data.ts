@@ -1,0 +1,130 @@
+import type { TestCase, TestRun } from "./qa-types"
+
+export const sampleRun: TestRun = {
+  id: "run-1",
+  projectKey: "PAY",
+  projectName: "Payments Platform",
+  roundNumber: 2,
+  buildVersion: "v3.4.0-rc2",
+  startedAt: "2026-07-01T09:00:00.000Z",
+}
+
+export const sampleProjects = [
+  { key: "PAY", name: "Payments Platform" },
+  { key: "WEB", name: "Marketing Website" },
+  { key: "MOB", name: "Mobile App" },
+]
+
+export const sampleRounds = [1, 2, 3]
+
+export const sampleCases: TestCase[] = [
+  {
+    id: "c1",
+    caseId: "TC-001",
+    feature: "Checkout",
+    title: "Guest checkout with valid card completes successfully",
+    steps:
+      "1. Add item to cart\n2. Continue as guest\n3. Enter valid card details\n4. Place order",
+    expectedResult: "Order confirmation page shown and receipt email sent.",
+    currentStatus: "Pass",
+    actualResult: "Confirmation displayed, email received within 30s.",
+    notes: "",
+    attachments: [],
+    roundNumber: 2,
+    history: [
+      { roundNumber: 1, status: "Pass", executedAt: "2026-06-20T10:00:00.000Z" },
+    ],
+  },
+  {
+    id: "c2",
+    caseId: "TC-002",
+    feature: "Checkout",
+    title: "Declined card shows inline error without losing cart",
+    steps: "1. Add item\n2. Enter card that triggers decline\n3. Place order",
+    expectedResult: "Inline decline error shown, cart contents preserved.",
+    currentStatus: "Fail",
+    actualResult: "Cart was cleared after decline; user sent back to home.",
+    notes: "Regression from v3.3. Blocking release.",
+    jira: {
+      key: "PAY-482",
+      url: "https://jira.example.com/browse/PAY-482",
+      summary: "[TC-002] Declined card clears cart",
+      status: "In Progress",
+      createdAt: "2026-07-02T11:20:00.000Z",
+      roundNumber: 2,
+    },
+    attachments: ["decline-error.png"],
+    roundNumber: 2,
+    history: [
+      { roundNumber: 1, status: "Fail", executedAt: "2026-06-20T10:10:00.000Z" },
+    ],
+  },
+  {
+    id: "c3",
+    caseId: "TC-003",
+    feature: "Wallet",
+    title: "Apply saved wallet balance to reduce order total",
+    steps: "1. Have wallet balance\n2. Toggle 'Use wallet' at checkout",
+    expectedResult: "Order total reduced by applied wallet amount.",
+    currentStatus: "Retest Needed",
+    actualResult: "Fix deployed, awaiting re-verification.",
+    notes: "Was Fail in round 1, dev marked fixed.",
+    jira: {
+      key: "PAY-455",
+      url: "https://jira.example.com/browse/PAY-455",
+      summary: "[TC-003] Wallet balance not applied",
+      status: "In Review",
+      createdAt: "2026-06-21T09:00:00.000Z",
+      roundNumber: 1,
+    },
+    attachments: [],
+    roundNumber: 2,
+    history: [
+      { roundNumber: 1, status: "Fail", executedAt: "2026-06-20T10:20:00.000Z" },
+    ],
+  },
+  {
+    id: "c4",
+    caseId: "TC-004",
+    feature: "Refunds",
+    title: "Partial refund updates order status to 'Partially Refunded'",
+    steps: "1. Open paid order\n2. Issue partial refund\n3. Check status",
+    expectedResult: "Status changes to 'Partially Refunded' with correct amount.",
+    currentStatus: "Blocked",
+    actualResult: "Refund service returns 503 in staging.",
+    notes: "Blocked by infra ticket OPS-91.",
+    attachments: [],
+    roundNumber: 2,
+    history: [],
+  },
+  {
+    id: "c5",
+    caseId: "TC-005",
+    feature: "Auth",
+    title: "3D Secure challenge flow can be cancelled and retried",
+    steps: "1. Use 3DS test card\n2. Cancel challenge\n3. Retry payment",
+    expectedResult: "User can retry after cancelling without a new cart.",
+    currentStatus: "Skipped",
+    actualResult: "",
+    notes: "Skipped this round, low risk.",
+    attachments: [],
+    roundNumber: 2,
+    history: [
+      { roundNumber: 1, status: "Pass", executedAt: "2026-06-20T10:30:00.000Z" },
+    ],
+  },
+  {
+    id: "c6",
+    caseId: "TC-006",
+    feature: "Checkout",
+    title: "Address validation blocks unsupported shipping country",
+    steps: "1. Enter unsupported country\n2. Attempt to continue",
+    expectedResult: "Clear error, cannot proceed to payment.",
+    currentStatus: "Untested",
+    actualResult: "",
+    notes: "",
+    attachments: [],
+    roundNumber: 2,
+    history: [],
+  },
+]
